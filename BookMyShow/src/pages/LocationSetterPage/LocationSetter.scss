@@ -1,0 +1,120 @@
+/* Location Setter Backdrop */
+.location-setter-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1999;
+  pointer-events: auto;
+}
+
+/* Location Setter Container */
+.location-setter-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 2000;
+  min-width: 400px;
+  animation: slideIn 0.3s ease-in-out;
+  border: 1px solid #e0e0e0;
+  height: fit-content;
+  max-height: 80vh;
+  overflow-y: auto;
+
+  h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .city-list-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    .city-option {
+      padding: 15px 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 16px;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 12px;
+      background-color: white;
+      text-align: left;
+
+      &:hover {
+        background-color: rgb(240, 97, 116);
+        color: white;
+        border-color: rgb(240, 97, 116);
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(235, 78, 98, 0.3);
+      }
+
+      &:active {
+        background-color: rgb(235, 78, 98);
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Tablet view */
+@media (max-width: 768px) {
+  .location-setter-container {
+    min-width: 90%;
+    width: 90%;
+    padding: 25px;
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .city-option {
+      padding: 12px 15px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+/* Mobile view */
+@media (max-width: 480px) {
+  .location-setter-container {
+    min-width: 85%;
+    width: 85%;
+    padding: 20px;
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .city-option {
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+  }
+}
