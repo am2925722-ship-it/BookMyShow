@@ -1,21 +1,28 @@
-import NavBar from './component/navbar/NavBar';
-import './App.css';
-import LocationSetter from './pages/LocationSetterPage/LocationSetter';
 import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import NavBar from './component/navbar/NavBar';
+import LocationSetter from './pages/LocationSetterPage/LocationSetter';
 import Movies from './pages/MoviesPage/movies';
-// page open -> location setter ->select city -> location setter disappears -> locationdropdown also set with selected city -> according to location content appears
+import MovieDetail from './pages/MoviesPage/MovieDetail';
+import './App.css';
+
 function App() {
   const [isCitySelected, setIsCitySelected] = useState(false);
+
   return (
     <>
-      <div>
-        <NavBar />
-      </div>
+      <NavBar />
+
       {!isCitySelected && (
         <LocationSetter setIsCitySelected={setIsCitySelected} />
-      )
-      }
-      {isCitySelected && <Movies />}
+      )}
+
+      {isCitySelected && (
+        <Routes>
+          <Route path="/"                     element={<Movies />} />
+          <Route path="/movies/:slug/:id"     element={<MovieDetail />} />
+        </Routes>
+      )}
     </>
   );
 }

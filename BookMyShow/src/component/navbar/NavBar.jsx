@@ -6,10 +6,13 @@ import Login from './Login';
 import './navbar.scss';
 
 const NavBar = () => {
+  const clickHandler = () => {
+    window.location.href = '/';
+  };
   return (
     <div className="navbar">
       <div className="bookmyshow-logo">
-        <img src="/src/assets/react.svg" alt="BookMyShow Logo" />
+        <img src="/src/assets/react.svg" alt="BookMyShow Logo"  onClick={clickHandler}/>
       </div>
       <div className="search-bar">
         <SearchBar />

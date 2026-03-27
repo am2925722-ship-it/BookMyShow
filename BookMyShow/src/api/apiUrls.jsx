@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'http://localhost:8080/';
+export const  API_BASE_URL = 'http://localhost:8080/';
 
 // login and registration endpoints
 export const CREATE_USER_ENDPOINT = `${API_BASE_URL}create-account`;
@@ -6,3 +6,4 @@ export const LOGIN_ENDPOINT = `${API_BASE_URL}login`;
 
 // Movie-related endpoints
 export const MOVIES_ENDPOINT = `${API_BASE_URL}explore/home`;
+export const MOVIE_DETAILS_ENDPOINT = `${API_BASE_URL}explore/movie/`;
