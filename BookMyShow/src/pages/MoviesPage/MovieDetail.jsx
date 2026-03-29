@@ -1,13 +1,31 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { fetchMovieDetailsRequest } from "./redux/Movie.actions";
+import { fetchTheatresRequest } from "../TheatresPage/redux/Theatres.actions";
 import { useEffect, useState } from "react";
 import "./Movies.scss";
 
 /* ================== BOOK NOW POPUP ================== */
 const BookNow = ({ movie, onClose }) => {
   const [selectedFeature, setSelectedFeature] = useState("");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
+  const featureHandler = (feature) => () => {
+    setSelectedFeature(feature);
+    const now = new Date();
+    const year = now.getFullYear();      // e.g. 2026
+    const month = now.getMonth() + 1;    // 0-based, so +1 → 1–12
+    const date = now.getDate();  
+    const dateString = `${year}${month.toString().padStart(2, '0')}${date.toString().padStart(2, '0')}`;
+    dispatch(fetchTheatresRequest({
+  movieId: movie.id,
+  dateString,
+  feature
+}));
+    navigate(`/theatres/${movie.id}`);  // Navigate to theatres page with movie ID
+  };
+  
   return (
     <div className="popup-overlay" onClick={onClose}>
       <div className="popup-content" onClick={e => e.stopPropagation()}>
@@ -26,7 +44,7 @@ const BookNow = ({ movie, onClose }) => {
               <span
                 key={feature}
                 className={`feature-btn ${selectedFeature === feature ? "active" : ""}`}
-                onClick={() => setSelectedFeature(feature)}
+                onClick={featureHandler(feature)}
               >
                 {feature}
               </span>

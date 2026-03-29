@@ -7,3 +7,6 @@ export const LOGIN_ENDPOINT = `${API_BASE_URL}login`;
 // Movie-related endpoints
 export const MOVIES_ENDPOINT = `${API_BASE_URL}explore/home`;
 export const MOVIE_DETAILS_ENDPOINT = `${API_BASE_URL}explore/movie/`;
+
+//Theatre-related endpoints
+export const THEATRES_ENDPOINT = `${API_BASE_URL}buyticket/`;
