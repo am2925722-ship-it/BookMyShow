@@ -1,13 +1,13 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import './Movies.scss'
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import './Movies.scss';
 
 const MovieTile = ({ movie }) => {
   const navigate = useNavigate();
 
   const formatVotes = (votes) => {
     const num = parseInt(votes);
-    return num >= 1000 ? (num / 1000).toFixed(1) + "K" : votes;
+    return num >= 1000 ? (num / 1000).toFixed(1) + 'K' : votes;
   };
   const clickhandler = () => {
     const slug = movie.movieName.toLowerCase().replace(/\s+/g, '-');
@@ -16,7 +16,6 @@ const MovieTile = ({ movie }) => {
 
   return (
     <div className="movie-tile" onClick={clickhandler}>
-
       <div className="movie-poster-container">
         <img
           src={movie.moviePosterUrl}
@@ -38,7 +37,6 @@ const MovieTile = ({ movie }) => {
         <h3 className="movie-title">{movie.movieName}</h3>
         <p className="movie-genre">{movie.movieGenre}</p>
       </div>
-
     </div>
   );
 };

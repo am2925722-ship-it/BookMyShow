@@ -8,9 +8,7 @@ import {
 } from './locationSetter.actions';
 export function* fetchMovies(action) {
   try {
-    console.log('Saga received payload:', action.payload);
     const city = action.payload;
-    console.log('Fetching movies for city:', `${MOVIES_ENDPOINT}?city=${city}`);
     const response = yield call(axios.get, `${MOVIES_ENDPOINT}?city=${city}`);
     yield put(fetchMoviesSuccess(response.data));
   } catch (error) {

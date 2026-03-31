@@ -1,18 +1,21 @@
-// import components
-import SearchBar from './searchBar';
+import SearchBar from './SearchBar';
 import LocationDropdown from './LocationDropdown';
 import Login from './Login';
-// import styling
 import './navbar.scss';
 
 const NavBar = () => {
-  const clickHandler = () => {
+  const handleLogoClick = () => {
     window.location.href = '/';
   };
+
   return (
     <div className="navbar">
       <div className="bookmyshow-logo">
-        <img src="/src/assets/react.svg" alt="BookMyShow Logo"  onClick={clickHandler}/>
+        <img
+          src="/src/assets/react.svg"
+          alt="BookMyShow Logo"
+          onClick={handleLogoClick}
+        />
       </div>
       <div className="search-bar">
         <SearchBar />

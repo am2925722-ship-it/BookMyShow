@@ -6,6 +6,7 @@ import {
   loginUserRequest,
   loginUserSuccess,
   loginUserFailure,
+  logoutUserSuccess,
 } from './login.actions';
 
 const initialState = {
@@ -50,6 +51,13 @@ export const reducer = handleActions(
       ...state,
       loading: false,
       error: payload,
+    }),
+
+    [logoutUserSuccess]: (state) => ({
+      ...state,
+      user: null,
+      loading: false,
+      error: null,
     }),
   },
   initialState

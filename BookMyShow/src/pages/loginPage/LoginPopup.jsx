@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -9,57 +9,45 @@ const LoginPopup = ({ onClose, onSuccess }) => {
   const dispatch = useDispatch();
   const { loading, error, user } = useSelector((state) => state.login);
 
-  const [UserName, setUsername] = useState('');
-  const [Password, setPassword] = useState('');
+  // Login form state
+  const [userName, setUserName] = useState('');
+  const [password, setPassword] = useState('');
+  
+  // Create user form state
   const [showCreateUser, setShowCreateUser] = useState(false);
   const [createUserStep, setCreateUserStep] = useState(1);
   const [newUserName, setNewUserName] = useState('');
   const [newUserEmail, setNewUserEmail] = useState('');
   const [newUserPassword, setNewUserPassword] = useState('');
-  console.log(
-    'LoginPopup rendered with user:',
-    user,
-    'loading:',
-    loading,
-    'error:',
-    error
-  );
-  // ✅ Auto close when user is created/logged in successfully
+
+  // Handle successful login or user creation
   useEffect(() => {
-    if (user && createUserStep === 3) {
+    if (user && !loading) {
       const timer = setTimeout(() => {
         onSuccess();
         onClose();
-      }, 1500);
+      }, createUserStep === 3 ? 1500 : 300);
 
       return () => clearTimeout(timer);
     }
-  }, [user, createUserStep, onClose, onSuccess]);
+  }, [user, loading, createUserStep, onClose, onSuccess]);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (UserName && Password) {
-      dispatch(loginUserRequest({ UserName, Password }));
-    }
-  };
-
-  // Handle login/logout after API response
-  useEffect(() => {
-    if (user && !loading && !showCreateUser) {
-      onSuccess();
-      onClose();
-    }
-  }, [user, loading, showCreateUser, onSuccess, onClose]);
-
-  // Handle login errors
+  // Handle errors
   useEffect(() => {
     if (error && !loading) {
       alert(`Operation failed: ${error.message || 'Please try again'}`);
     }
   }, [error, loading]);
 
-  const handleCreateUserNext = () => {
-    if (createUserStep === 1 && newUserName && newUserEmail) {
+  const handleLogin = useCallback((e) => {
+    e.preventDefault();
+    if (userName.trim() && password) {
+      dispatch(loginUserRequest({ UserName: userName, Password: password }));
+    }
+  }, [userName, password, dispatch]);
+
+  const handleCreateUserNext = useCallback(() => {
+    if (createUserStep === 1 && newUserName.trim() && newUserEmail.trim()) {
       setCreateUserStep(2);
     } else if (createUserStep === 2 && newUserPassword) {
       const userData = {
@@ -70,13 +58,21 @@ const LoginPopup = ({ onClose, onSuccess }) => {
       dispatch(createUserRequest(userData));
       setCreateUserStep(3);
     }
-  };
+  }, [createUserStep, newUserName, newUserEmail, newUserPassword, dispatch]);
 
-  const handleBackStep = () => {
+  const handleBackStep = useCallback(() => {
     if (createUserStep > 1) {
       setCreateUserStep(createUserStep - 1);
     }
-  };
+  }, [createUserStep]);
+
+  const handleSignUpClick = useCallback(() => {
+    setShowCreateUser(true);
+    setCreateUserStep(1);
+    setNewUserName('');
+    setNewUserEmail('');
+    setNewUserPassword('');
+  }, []);
 
   return (
     <>
@@ -91,7 +87,6 @@ const LoginPopup = ({ onClose, onSuccess }) => {
 
         {showCreateUser ? (
           <div className="create-user-form">
-            {/* Back arrow only on step 2 */}
             {createUserStep === 2 && (
               <FontAwesomeIcon
                 onClick={handleBackStep}
@@ -100,12 +95,10 @@ const LoginPopup = ({ onClose, onSuccess }) => {
               />
             )}
 
-            {/* Heading only for step 1 & 2 */}
             {createUserStep !== 3 && (
               <h3 className="create-account-text">Create Your Account</h3>
             )}
 
-            {/* Step 1 */}
             {createUserStep === 1 && (
               <>
                 <input
@@ -113,12 +106,14 @@ const LoginPopup = ({ onClose, onSuccess }) => {
                   placeholder="Enter Your Name"
                   value={newUserName}
                   onChange={(e) => setNewUserName(e.target.value)}
+                  disabled={loading}
                 />
                 <input
                   type="email"
                   placeholder="Enter Your Email"
                   value={newUserEmail}
                   onChange={(e) => setNewUserEmail(e.target.value)}
+                  disabled={loading}
                 />
                 <button onClick={handleCreateUserNext} disabled={loading}>
                   Next
@@ -126,7 +121,6 @@ const LoginPopup = ({ onClose, onSuccess }) => {
               </>
             )}
 
-            {/* Step 2 */}
             {createUserStep === 2 && (
               <>
                 <input
@@ -134,6 +128,7 @@ const LoginPopup = ({ onClose, onSuccess }) => {
                   placeholder="Enter Password"
                   value={newUserPassword}
                   onChange={(e) => setNewUserPassword(e.target.value)}
+                  disabled={loading}
                 />
                 <button onClick={handleCreateUserNext} disabled={loading}>
                   {loading ? 'Creating...' : 'Create Account'}
@@ -141,7 +136,6 @@ const LoginPopup = ({ onClose, onSuccess }) => {
               </>
             )}
 
-            {/* Step 3 - Success GIF */}
             {createUserStep === 3 && (
               <div style={{ textAlign: 'center' }}>
                 <img
@@ -157,14 +151,14 @@ const LoginPopup = ({ onClose, onSuccess }) => {
             <input
               type="text"
               placeholder="Username"
-              value={UserName}
-              onChange={(e) => setUsername(e.target.value)}
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
               disabled={loading}
             />
             <input
               type="password"
               placeholder="Password"
-              value={Password}
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}
             />
@@ -179,13 +173,7 @@ const LoginPopup = ({ onClose, onSuccess }) => {
             New to BookMyShow?{' '}
             <span
               style={{ cursor: 'pointer', color: 'red' }}
-              onClick={() => {
-                setShowCreateUser(true);
-                setCreateUserStep(1);
-                setNewUserName('');
-                setNewUserEmail('');
-                setNewUserPassword('');
-              }}
+              onClick={handleSignUpClick}
             >
               Sign Up
             </span>

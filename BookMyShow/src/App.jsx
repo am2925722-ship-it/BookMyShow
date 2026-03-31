@@ -20,9 +20,9 @@ function App() {
 
       {isCitySelected && (
         <Routes>
-          <Route path="/"                     element={<Movies />} />
-          <Route path="/movies/:slug/:id"     element={<MovieDetail />} />
-          <Route path="/theatres/:movieId"      element={<Theatres />} />
+          <Route path="/" element={<Movies />} />
+          <Route path="/movies/:slug/:id" element={<MovieDetail />} />
+          <Route path="/theatres/:movieId" element={<Theatres />} />
         </Routes>
       )}
     </>

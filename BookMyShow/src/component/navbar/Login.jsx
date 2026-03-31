@@ -1,14 +1,16 @@
-import React from 'react';
-import { useState } from 'react';
-import LoginPopup from '../../pages/loginPage/LoginPopup'; // Import your login form
+import React, { useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import LoginPopup from '../../pages/loginPage/LoginPopup';
+import { logoutUserSuccess } from '../../pages/loginPage/redux/login.actions';
 
 const Login = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const { user } = useSelector((state) => state.login);
+  const dispatch = useDispatch();
 
   const handleClick = () => {
-    if (isLoggedIn) {
-      setIsLoggedIn(false);
+    if (user) {
+      dispatch(logoutUserSuccess());
       setShowLoginModal(false);
     } else {
       setShowLoginModal(true);
@@ -18,12 +20,12 @@ const Login = () => {
   return (
     <>
       <div className="sign-in-button-container" onClick={handleClick}>
-        {isLoggedIn ? 'Sign out' : 'Sign in'}
+        {user ? 'Sign out' : 'Sign in'}
       </div>
       {showLoginModal && (
         <LoginPopup
           onClose={() => setShowLoginModal(false)}
-          onSuccess={() => setIsLoggedIn(true)}
+          onSuccess={() => setShowLoginModal(false)}
         />
       )}
     </>

@@ -8,7 +8,6 @@ import {
 const LocationDropdown = () => {
   const location = useSelector((state) => state.location.location);
   const dispatch = useDispatch();
-  console.log('Selected location from Redux:', location);
 
   const handleChange = (event) => {
     const selectedCity = event.target.value;

@@ -1,38 +1,41 @@
-import { useDispatch, useSelector } from "react-redux";
-import { useParams, useNavigate } from "react-router-dom";
-import { fetchMovieDetailsRequest } from "./redux/Movie.actions";
-import { fetchTheatresRequest } from "../TheatresPage/redux/Theatres.actions";
-import { useEffect, useState } from "react";
-import "./Movies.scss";
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams, useNavigate } from 'react-router-dom';
+import { fetchMovieDetailsRequest } from './redux/Movie.actions';
+import { fetchTheatresRequest } from '../TheatresPage/redux/Theatres.actions';
+import { useEffect, useState } from 'react';
+import './Movies.scss';
 
 /* ================== BOOK NOW POPUP ================== */
 const BookNow = ({ movie, onClose }) => {
-  const [selectedFeature, setSelectedFeature] = useState("");
+  const [selectedFeature, setSelectedFeature] = useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const featureHandler = (feature) => () => {
     setSelectedFeature(feature);
     const now = new Date();
-    const year = now.getFullYear();      // e.g. 2026
-    const month = now.getMonth() + 1;    // 0-based, so +1 → 1–12
-    const date = now.getDate();  
+    const year = now.getFullYear(); // e.g. 2026
+    const month = now.getMonth() + 1; // 0-based, so +1 → 1–12
+    const date = now.getDate();
     const dateString = `${year}${month.toString().padStart(2, '0')}${date.toString().padStart(2, '0')}`;
-    dispatch(fetchTheatresRequest({
-  movieId: movie.id,
-  dateString,
-  feature
-}));
-    navigate(`/theatres/${movie.id}`);  // Navigate to theatres page with movie ID
+    dispatch(
+      fetchTheatresRequest({
+        movieId: movie.id,
+        dateString,
+        feature,
+      })
+    );
+    navigate(`/theatres/${movie.id}`); // Navigate to theatres page with movie ID
   };
-  
+
   return (
     <div className="popup-overlay" onClick={onClose}>
-      <div className="popup-content" onClick={e => e.stopPropagation()}>
-
+      <div className="popup-content" onClick={(e) => e.stopPropagation()}>
         <div className="popup-header">
           <p className="movie-title-text">{movie.movieName}</p>
-          <button className="close-btn" onClick={onClose}>✕</button>
+          <button className="close-btn" onClick={onClose}>
+            ✕
+          </button>
         </div>
 
         <div className="popup-body">
@@ -43,7 +46,7 @@ const BookNow = ({ movie, onClose }) => {
             {movie.features?.map((feature) => (
               <span
                 key={feature}
-                className={`feature-btn ${selectedFeature === feature ? "active" : ""}`}
+                className={`feature-btn ${selectedFeature === feature ? 'active' : ''}`}
                 onClick={featureHandler(feature)}
               >
                 {feature}
@@ -51,7 +54,6 @@ const BookNow = ({ movie, onClose }) => {
             ))}
           </div>
         </div>
-
       </div>
     </div>
   );
@@ -62,9 +64,7 @@ const MovieDetail = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
 
-  const { movieDetails, loading } = useSelector(
-    (state) => state.movieDetail
-  );
+  const { movieDetails, loading } = useSelector((state) => state.movieDetail);
 
   const [bookNowPopup, setBookNowPopup] = useState(false);
 
@@ -128,16 +128,12 @@ const MovieDetail = () => {
                 <span className="dot">•</span>
                 <span>{movie.genre}</span>
                 <span className="dot">•</span>
-                <span>
-                  {new Date(movie.releaseDate).toDateString()}
-                </span>
+                <span>{new Date(movie.releaseDate).toDateString()}</span>
               </div>
 
               {movie.features?.length > 0 && (
                 <div className="tags-row">
-                  <span className="tag">
-                    {movie.features.join(", ")}
-                  </span>
+                  <span className="tag">{movie.features.join(', ')}</span>
                 </div>
               )}
 
@@ -160,10 +156,7 @@ const MovieDetail = () => {
 
       {/* ===== POPUP ===== */}
       {bookNowPopup && (
-        <BookNow
-          movie={movie}
-          onClose={() => setBookNowPopup(false)}
-        />
+        <BookNow movie={movie} onClose={() => setBookNowPopup(false)} />
       )}
     </>
   );
