@@ -5,6 +5,7 @@ import {
   getCurrentDateString,
   monthMapping,
 } from '../../utility/helper';
+import { useNavigate } from 'react-router-dom';
 import { fetchTheatresRequest } from './redux/Theatres.actions';
 import LoginPopup from '../loginPage/LoginPopup';
 import { fetchSeatLayoutRequest } from '../SeatLayoutPage/redux/SeatLayout.actions';
@@ -15,9 +16,15 @@ const Theatres = () => {
     (state) => state.theatresDetail
   );
   const { movieDetails } = useSelector((state) => state.movieDetail);
+  console.log(
+    'Theatres component - theatresDetails from Redux:',
+    theatresDetails
+  );
+  console.log('Theatres component - movieDetails from Redux:', movieDetails);
   const { user } = useSelector((state) => state.login);
   const { seatLayoutDetails } = useSelector((state) => state.seatLayoutDetail);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   // Memoize next seven days to avoid recalculation
   const nextSevenDays = useMemo(
@@ -38,14 +45,16 @@ const Theatres = () => {
     [dispatch, movieDetails?.id]
   );
 
-  const bookHandler = ((showId) => {
+  const bookHandler = (showId) => {
     if (!user) {
       setShowLoginModal(true);
+      return;
     }
     console.log('Selected show ID:', showId);
     dispatch(fetchSeatLayoutRequest({ showId }));
-    console.log('Seat layout details:', seatLayoutDetails);
-  });
+    console.log('Navigating to seat layout for show:', showId);
+    navigate(`/seat-layout/${showId}`);
+  };
 
   const formatShowTime = useCallback((startTime) => {
     return new Date(startTime).toLocaleTimeString([], {

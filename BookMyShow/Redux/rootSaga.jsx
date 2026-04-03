@@ -6,5 +6,11 @@ import { theatresSagas } from '../src/pages/TheatresPage/redux/Theatres.sagas';
 import { seatLayoutSagas } from '../src/pages/SeatLayoutPage/redux/SeatLayout.sagas';
 
 export default function* rootSaga() {
-  yield all([authSagas(), movieSagas(), moviesPageSagas(), theatresSagas(), seatLayoutSagas()]);
+  yield all([
+    authSagas(),
+    movieSagas(),
+    moviesPageSagas(),
+    theatresSagas(),
+    seatLayoutSagas(),
+  ]);
 }

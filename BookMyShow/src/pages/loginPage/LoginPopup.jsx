@@ -12,7 +12,7 @@ const LoginPopup = ({ onClose, onSuccess }) => {
   // Login form state
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
-  
+
   // Create user form state
   const [showCreateUser, setShowCreateUser] = useState(false);
   const [createUserStep, setCreateUserStep] = useState(1);
@@ -23,10 +23,13 @@ const LoginPopup = ({ onClose, onSuccess }) => {
   // Handle successful login or user creation
   useEffect(() => {
     if (user && !loading) {
-      const timer = setTimeout(() => {
-        onSuccess();
-        onClose();
-      }, createUserStep === 3 ? 1500 : 300);
+      const timer = setTimeout(
+        () => {
+          onSuccess();
+          onClose();
+        },
+        createUserStep === 3 ? 1500 : 300
+      );
 
       return () => clearTimeout(timer);
     }
@@ -39,12 +42,15 @@ const LoginPopup = ({ onClose, onSuccess }) => {
     }
   }, [error, loading]);
 
-  const handleLogin = useCallback((e) => {
-    e.preventDefault();
-    if (userName.trim() && password) {
-      dispatch(loginUserRequest({ UserName: userName, Password: password }));
-    }
-  }, [userName, password, dispatch]);
+  const handleLogin = useCallback(
+    (e) => {
+      e.preventDefault();
+      if (userName.trim() && password) {
+        dispatch(loginUserRequest({ UserName: userName, Password: password }));
+      }
+    },
+    [userName, password, dispatch]
+  );
 
   const handleCreateUserNext = useCallback(() => {
     if (createUserStep === 1 && newUserName.trim() && newUserEmail.trim()) {
