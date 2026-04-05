@@ -1,0 +1,15 @@
+@keyframes shimmer-wave {
+  0% {
+    background-position: -1200px 0;
+  }
+  100% {
+    background-position: 1200px 0;
+  }
+}
+
+.shimmer-box {
+  background: linear-gradient(to right, #ebebeb 8%, #d6d6d6 18%, #ebebeb 33%);
+  background-size: 1200px 100%;
+  animation: shimmer-wave 1.6s infinite linear;
+  border-radius: 6px;
+}

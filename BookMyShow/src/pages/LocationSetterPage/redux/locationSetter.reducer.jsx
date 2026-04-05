@@ -1,9 +1,15 @@
 import { handleActions } from 'redux-actions';
-import { setLocation, fetchMoviesSuccess } from './locationSetter.actions';
+import {
+  setLocation,
+  fetchMoviesRequest,
+  fetchMoviesSuccess,
+  fetchMoviesFailure,
+} from './locationSetter.actions';
 
 const initialState = {
   location: null,
   movies: [],
+  loading: false,
 };
 
 export const reducer = handleActions(
@@ -13,9 +19,20 @@ export const reducer = handleActions(
       location: payload,
     }),
 
+    [fetchMoviesRequest]: (state) => ({
+      ...state,
+      loading: true,
+    }),
+
     [fetchMoviesSuccess]: (state, { payload }) => ({
       ...state,
+      loading: false,
       movies: payload,
+    }),
+
+    [fetchMoviesFailure]: (state) => ({
+      ...state,
+      loading: false,
     }),
   },
   initialState

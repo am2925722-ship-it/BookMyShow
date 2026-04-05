@@ -1,0 +1,486 @@
+// ──────────────────────────────────────────────
+//  Ticket Page — BookMyShow inspired
+//  Font: Poppins (display) + DM Sans (body)
+// ──────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+$red: #e31837;
+$red-dark: #b5122b;
+$green: #21c55d;
+$bg: #f4f4f8;
+$card-bg: #ffffff;
+$ink: #1a1a2e;
+$muted: #6b7280;
+$border: #e5e7eb;
+$perf-bg: #f4f4f8;
+
+// ── page shell ──────────────────────────────
+.ticket-page {
+  min-height: 100vh;
+  background: $bg;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 3rem;
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 6rem;
+    color: $muted;
+    font-size: 0.95rem;
+  }
+
+  &__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $border;
+    border-top-color: $red;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  // nav strip
+  &__nav {
+    width: 100%;
+    background: $ink;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.5rem;
+    margin-bottom: 1.8rem;
+  }
+
+  &__nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #fff;
+    letter-spacing: -0.5px;
+
+    em {
+      color: $red;
+      font-style: normal;
+    }
+  }
+
+  &__nav-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $green;
+    background: rgba($green, 0.12);
+    border: 1px solid rgba($green, 0.3);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  // card wrapper
+  &__wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: $card-bg;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.04),
+      0 20px 60px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  // actions
+  &__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 0.5rem;
+  }
+
+  &__btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    &--primary {
+      background: $red;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba($red, 0.35);
+
+      &:hover {
+        background: $red-dark;
+        box-shadow: 0 4px 18px rgba($red, 0.45);
+      }
+    }
+
+    &--secondary {
+      background: $card-bg;
+      color: $ink;
+      border: 1.5px solid $border;
+
+      &:hover {
+        background: #f9fafb;
+      }
+    }
+  }
+}
+
+// ── card internals ───────────────────────────
+.ticket-card {
+  // banner
+  &__banner {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1.5rem 1.5rem;
+    background: $ink;
+  }
+
+  &__banner-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse at 80% -20%,
+        rgba($red, 0.45) 0%,
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse at -10% 110%,
+        rgba(#5b21b6, 0.35) 0%,
+        transparent 60%
+      );
+    pointer-events: none;
+  }
+
+  &__banner-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__confirmed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba($green, 0.15);
+    border: 1px solid rgba($green, 0.35);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem 0.25rem 0.35rem;
+    margin-bottom: 1rem;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: $green;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  &__movie-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  &__chips {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  // perforated edge
+  &__perf {
+    display: flex;
+    align-items: center;
+    background: $card-bg;
+    border-top: 1.5px dashed $border;
+    border-bottom: 1.5px dashed $border;
+    position: relative;
+    height: 0;
+    margin: 0;
+
+    &-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: $perf-bg;
+      flex-shrink: 0;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1.5px solid $border;
+
+      &--left {
+        left: -11px;
+      }
+      &--right {
+        right: -11px;
+      }
+    }
+
+    &-dots {
+      flex: 1;
+      height: 1.5px;
+      margin: 0 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        $border 0,
+        $border 6px,
+        transparent 6px,
+        transparent 14px
+      );
+    }
+  }
+
+  // body
+  &__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: $muted;
+
+    svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__value {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $ink;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+
+    em {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: $muted;
+      margin-top: 0.1rem;
+    }
+  }
+
+  // seats
+  &__seats-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  &__seat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  // booking id
+  &__booking-id {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f9fafb;
+    border: 1.5px dashed $border;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+  }
+
+  &__bid {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: $red;
+    letter-spacing: 0.08em;
+  }
+
+  // QR section
+  &__qr-section {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fafafa;
+  }
+
+  &__qr-box {
+    width: 130px;
+    height: 130px;
+    background: #fff;
+    border: 1.5px solid $border;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  &__qr-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__qr-hint {
+    font-size: 0.75rem;
+    color: $muted;
+    text-align: center;
+    margin: 0;
+  }
+
+  // footer
+  &__footer {
+    background: $ink;
+    padding: 0.8rem 1.5rem;
+    text-align: center;
+
+    p {
+      font-size: 0.75rem;
+      color: rgba(#fff, 0.5);
+      margin: 0;
+
+      strong {
+        color: rgba(#fff, 0.8);
+      }
+    }
+  }
+}
+
+// ── shared atoms ─────────────────────────────
+.chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+
+  &--ua {
+    background: rgba(#f59e0b, 0.15);
+    color: #d97706;
+    border: 1px solid rgba(#f59e0b, 0.3);
+  }
+  &--lang {
+    background: rgba(#3b82f6, 0.12);
+    color: #2563eb;
+    border: 1px solid rgba(#3b82f6, 0.25);
+  }
+  &--format {
+    background: rgba(#8b5cf6, 0.12);
+    color: #7c3aed;
+    border: 1px solid rgba(#8b5cf6, 0.25);
+  }
+}
+
+.seat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.65rem;
+  background: rgba($red, 0.08);
+  border: 1.5px solid rgba($red, 0.2);
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $red;
+  letter-spacing: 0.05em;
+  font-family: 'Poppins', sans-serif;
+}
+
+// ── animations ───────────────────────────────
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── responsive ───────────────────────────────
+@media (max-width: 480px) {
+  .ticket-page {
+    &__nav {
+      padding: 0.75rem 1rem;
+    }
+    &__wrapper {
+      border-radius: 0;
+      max-width: 100%;
+      box-shadow: none;
+    }
+    &__actions {
+      padding: 0 1rem;
+    }
+  }
+
+  .ticket-card__movie-title {
+    font-size: 1.3rem;
+  }
+}

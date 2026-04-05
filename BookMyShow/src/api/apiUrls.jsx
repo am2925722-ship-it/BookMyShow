@@ -13,3 +13,6 @@ export const THEATRES_ENDPOINT = `${API_BASE_URL}buyticket/`;
 
 // Seat layout and booking endpoints
 export const SEAT_LAYOUT_ENDPOINT = `${API_BASE_URL}seats-layout/`;
+
+// Ticket-related endpoints
+export const BOOK_TICKET_ENDPOINT = `${API_BASE_URL}book-tickets`;

@@ -12,7 +12,7 @@ const LoginPopup = ({ onClose, onSuccess }) => {
   // Login form state
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
-  
+
   // Create user form state
   const [showCreateUser, setShowCreateUser] = useState(false);
   const [createUserStep, setCreateUserStep] = useState(1);

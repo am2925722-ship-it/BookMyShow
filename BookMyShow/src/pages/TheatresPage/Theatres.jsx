@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   getNextSevenDaysDetailed,
@@ -9,22 +9,28 @@ import { useNavigate } from 'react-router-dom';
 import { fetchTheatresRequest } from './redux/Theatres.actions';
 import LoginPopup from '../loginPage/LoginPopup';
 import { fetchSeatLayoutRequest } from '../SeatLayoutPage/redux/SeatLayout.actions';
+import TheatresShimmer from '../../component/shimmer/TheatresShimmer';
 import './Theatres.scss';
+
 const Theatres = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [selectedDateIdx, setSelectedDateIdx] = useState(0);
+
   const { theatresDetails, loading } = useSelector(
     (state) => state.theatresDetail
   );
   const { movieDetails } = useSelector((state) => state.movieDetail);
-  console.log(
-    'Theatres component - theatresDetails from Redux:',
-    theatresDetails
-  );
-  console.log('Theatres component - movieDetails from Redux:', movieDetails);
   const { user } = useSelector((state) => state.login);
-  const { seatLayoutDetails } = useSelector((state) => state.seatLayoutDetail);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  // Redirect to home if no movie context (direct URL access)
+  useEffect(() => {
+    if (!movieDetails) {
+      navigate('/');
+    }
+  }, [movieDetails, navigate]);
 
   // Memoize next seven days to avoid recalculation
   const nextSevenDays = useMemo(
@@ -33,7 +39,8 @@ const Theatres = () => {
   );
 
   const dateHandler = useCallback(
-    ({ date, month, year }) => {
+    (idx, { date, month, year }) => {
+      setSelectedDateIdx(idx);
       const monthNumber = monthMapping[month];
       dispatch(
         fetchTheatresRequest({
@@ -50,9 +57,7 @@ const Theatres = () => {
       setShowLoginModal(true);
       return;
     }
-    console.log('Selected show ID:', showId);
     dispatch(fetchSeatLayoutRequest({ showId }));
-    console.log('Navigating to seat layout for show:', showId);
     navigate(`/seat-layout/${showId}`);
   };
 
@@ -63,17 +68,26 @@ const Theatres = () => {
     });
   }, []);
 
-  if (loading) {
-    return <div>Loading theatres...</div>;
-  }
+  // Filter out theatres that have no shows for the selected date
+  const visibleTheatres = useMemo(
+    () =>
+      (theatresDetails ?? []).filter((theatre) =>
+        theatre.auditoriums.some((a) => a.showDTOS?.length > 0)
+      ),
+    [theatresDetails]
+  );
+
+  if (loading) return <TheatresShimmer />;
+
   return (
     <div className="theatre-page">
+      {/* Date selector */}
       <div className="dates-container">
         {nextSevenDays.map((day, index) => (
           <span
             key={index}
-            className="date-item"
-            onClick={() => dateHandler(day)}
+            className={`date-item ${index === selectedDateIdx ? 'active-date' : ''}`}
+            onClick={() => dateHandler(index, day)}
           >
             <p>{day.day}</p>
             <p>{day.date}</p>
@@ -81,25 +95,28 @@ const Theatres = () => {
           </span>
         ))}
       </div>
-      {theatresDetails ? (
-        <>
-          {' '}
-          <div className="theatre-container">
-            <div className="movie-container">
-              <h3 className="movie-title">{movieDetails?.movieName}</h3>
-              <p>Movie runtime : {movieDetails?.durationInMinutes} minutes</p>
-              <p>{movieDetails.genre}</p>
-            </div>
-          </div>
-          <div className="theatres-info">
-            {theatresDetails.map((theatre) => (
-              <div key={theatre.id} className="theatre-card">
-                <div className="theatre-details">
-                  <h4>{theatre.theatreName}</h4>
-                  <p>{theatre.address}</p>
-                </div>
 
-                {theatre.auditoriums.map((auditorium) => (
+      {/* Movie header */}
+      <div className="theatre-container">
+        <div className="movie-container">
+          <h3 className="movie-title">{movieDetails?.movieName}</h3>
+          <p>Movie runtime : {movieDetails?.durationInMinutes} minutes</p>
+          <p>{movieDetails?.genre}</p>
+        </div>
+      </div>
+
+      {/* Theatre list */}
+      {visibleTheatres.length > 0 ? (
+        <div className="theatres-info">
+          {visibleTheatres.map((theatre) => (
+            <div key={theatre.id} className="theatre-card">
+              <div className="theatre-details">
+                <h4>{theatre.theatreName}</h4>
+                <p>{theatre.address}</p>
+              </div>
+
+              {theatre.auditoriums.map((auditorium) =>
+                auditorium.showDTOS?.length > 0 ? (
                   <div key={auditorium.id} className="auditorium-card">
                     <div className="shows-container">
                       {auditorium.showDTOS.map((show) => (
@@ -114,14 +131,17 @@ const Theatres = () => {
                       ))}
                     </div>
                   </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </>
+                ) : null
+              )}
+            </div>
+          ))}
+        </div>
       ) : (
-        <div>No theatres data available</div>
+        <div className="no-shows-msg">
+          <p>No shows available for the selected date.</p>
+        </div>
       )}
+
       {showLoginModal && (
         <LoginPopup
           onClose={() => setShowLoginModal(false)}

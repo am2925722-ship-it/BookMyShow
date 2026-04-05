@@ -167,6 +167,28 @@
 }
 
 .movie-detail {
+  position: relative;
+  // ===== BACK BUTTON =====
+  .back-btn {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+  }
+
   // ===== HERO =====
   .hero {
     position: relative;

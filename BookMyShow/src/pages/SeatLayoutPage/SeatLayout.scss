@@ -65,6 +65,27 @@ $header-color: #6b7280;
       gap: 4px;
       flex: 1;
 
+      .seat-layout__back-btn {
+        background: transparent;
+        border: 1px solid #d1d5db;
+        color: #6b7280;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        width: fit-content;
+        margin-bottom: 4px;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+
+        &:hover {
+          border-color: #f84464;
+          color: #f84464;
+        }
+      }
+
       .seat-layout__movie-title {
         font-size: 20px;
         font-weight: 700;
@@ -342,6 +363,20 @@ $header-color: #6b7280;
   animation: slideIn 0.3s ease-in-out;
   border: 1px solid #e0e0e0;
   height: fit-content;
+
+  &__back {
+    all: unset;
+    cursor: pointer;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+    display: block;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #f84464;
+    }
+  }
 
   h3 {
     color: #333;

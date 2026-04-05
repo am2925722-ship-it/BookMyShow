@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { fetchMovieDetailsRequest } from './redux/Movie.actions';
 import { fetchTheatresRequest } from '../TheatresPage/redux/Theatres.actions';
 import { useEffect, useState } from 'react';
+import MovieDetailShimmer from '../../component/shimmer/MovieDetailShimmer';
 import './Movies.scss';
 
 /* ================== BOOK NOW POPUP ================== */
@@ -62,6 +63,7 @@ const BookNow = ({ movie, onClose }) => {
 /* ================== MAIN COMPONENT ================== */
 const MovieDetail = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { id } = useParams();
 
   const { movieDetails, loading } = useSelector((state) => state.movieDetail);
@@ -81,15 +83,7 @@ const MovieDetail = () => {
   };
 
   /* ================== LOADING ================== */
-  if (loading) {
-    return (
-      <div className="shimmer-wrapper">
-        <div className="shimmer hero-shimmer" />
-        <div className="shimmer title-shimmer" />
-        <div className="shimmer text-shimmer" />
-      </div>
-    );
-  }
+  if (loading) return <MovieDetailShimmer />;
 
   if (!movie) return null;
 
